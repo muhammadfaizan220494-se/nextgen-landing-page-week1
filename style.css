@@ -29,21 +29,36 @@ header {
     color: #20d6ae;
 }
 
-nav ul {
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links {
     display: flex;
     list-style: none;
     gap: 30px;
 }
 
-nav ul li a {
+.nav-links li a {
     color: white;
     text-decoration: none;
     font-size: 16px;
     transition: 0.3s;
 }
 
-nav ul li a:hover {
+.nav-links li a:hover {
     color: #20d6ae;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
 }
 
 /* Hero Section */
@@ -89,7 +104,8 @@ nav ul li a:hover {
     text-align: center;
 }
 
-.offerings h2 {
+.offerings h2,
+.about h2 {
     font-size: 34px;
     color: #062d32;
     margin-bottom: 40px;
@@ -125,6 +141,154 @@ nav ul li a:hover {
     font-size: 15px;
 }
 
+/* About Section */
+.about {
+    padding: 70px 7%;
+    text-align: center;
+    background-color: #c7e7da;
+}
+
+.about h2 {
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #444;
+    font-size: 17px;
+}
+
+/* Application Section */
+.application-section {
+    padding: 70px 20px;
+    background-color: #f4f7f6;
+}
+
+.application-section h2 {
+    text-align: center;
+    color: #062d32;
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+#applicationForm {
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#applicationForm label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #062d32;
+    font-weight: bold;
+}
+
+#applicationForm input,
+#applicationForm select,
+#applicationForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#applicationForm input:focus,
+#applicationForm select:focus,
+#applicationForm textarea:focus {
+    outline: none;
+    border-color: #087c70;
+}
+
+#applicationForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#applicationForm .invalid {
+    border: 1px solid red;
+}
+
+.error-message {
+    display: none;
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background-color: #20d6ae;
+    color: #062d32;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #087c70;
+    color: white;
+}
+
+/* Thank You Message */
+#thankYouMessage {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #d8f5e9;
+    color: #062d32;
+    text-align: center;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Submissions */
+.submissions-section {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #e8f5f1;
+}
+
+.submissions-section h2 {
+    color: #062d32;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+#submissionsList {
+    max-width: 600px;
+    margin: auto;
+    list-style: none;
+    text-align: left;
+}
+
+#submissionsList li {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #20d6ae;
+    border-radius: 6px;
+}
+
 /* Footer */
 footer {
     background-color: #062d32;
@@ -151,16 +315,35 @@ footer {
 
 /* Mobile Responsive Design */
 @media (max-width: 768px) {
-
     header {
-        flex-direction: column;
-        gap: 20px;
+        flex-direction: row;
+        gap: 15px;
     }
 
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
+    .hamburger {
+        display: block;
+    }
+
+    nav {
+        position: relative;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 45px;
+        right: 0;
+        width: 190px;
+        flex-direction: column;
         gap: 15px;
+        padding: 20px;
+        background-color: #062d32;
+        border-radius: 8px;
+        z-index: 10;
+    }
+
+    .nav-links.active {
+        display: flex;
     }
 
     .hero {
@@ -175,4 +358,7 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    #applicationForm {
+        padding: 22px;
+    }
 }
